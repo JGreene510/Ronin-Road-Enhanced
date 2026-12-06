@@ -2,7 +2,7 @@
 
 A pixel-art feudal Japan beat 'em up that runs entirely in your browser. Play as **Sora**, a wandering ronin, and fight your way up the mountain road to take back a stolen village bell.
 
-### [▶ Play it now](https://jgreene510.github.io/ronin-road-enhanced/)
+### [▶ Play it now](https://jgreene510.github.io/Ronin-Road-Enhanced/)
 
 No download, no install, no account. Open the link and press Start.
 
