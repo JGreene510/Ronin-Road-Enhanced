@@ -26,6 +26,7 @@ button:active{background:var(--accent);transform:scale(.96)}
 <canvas id="c" width="800" height="400"></canvas>
 <div class="pad">
   <div><button data-k="left">◀</button><button data-k="right">▶</button><button data-k="up">▲</button><button data-k="down">▼</button></div>
+  <div><button data-pause aria-label="Pause">&#10074;&#10074;</button></div>
   <div><button data-k="jump">Jump</button><button data-k="bow">Bow</button><button data-k="star">Star</button><button data-k="block">Block</button><button data-k="slash">Slash</button></div>
 </div>
 <script>
@@ -43,6 +44,7 @@ document.querySelectorAll('[data-k]').forEach(b=>{
   const off=e=>{e.preventDefault();keys[k]=false};
   b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);
 });
+document.querySelectorAll('[data-pause]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(paused)paused=false;else if(state==='play')paused=true}));
 
 let padOn=false,padNoteT=-9999,anyPrev=false,gpLast=-1;const gpPrev={};
 let AC=null,NB=null,master=null,musicG=null,sfxG=null,mute=false,curTrack='',stepI=0,nextT=0,doneT=false;
@@ -1748,7 +1750,7 @@ function loop(ts){
   }else acc=0;
   const a=paused?1:clamp(acc/FDT,0,1);
   interpOn(a);draw();
-  if(paused){g.fillStyle='rgba(10,6,18,.6)';g.fillRect(0,0,W,H);tx('PAUSED',W/2,H/2,40,'#f5dd8a','center');tx('PRESS ANY KEY TO RESUME',W/2,H/2+30,13,'#9fd0ff','center');if(padOn)tx('Y BUTTON: QUIT TO MENU',W/2,H/2+50,11,'#8d7f9c','center')}
+  if(paused){g.fillStyle='rgba(10,6,18,.6)';g.fillRect(0,0,W,H);tx('PAUSED',W/2,H/2,40,'#f5dd8a','center');tx('PRESS ANY KEY OR TAP TO RESUME',W/2,H/2+30,13,'#9fd0ff','center');if(padOn)tx('Y BUTTON: QUIT TO MENU',W/2,H/2+50,11,'#8d7f9c','center')}
   interpOff();
   requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')paused=true});
