@@ -309,7 +309,7 @@ function tryStart(){initAudio();const n=performance.now();if(n-adv<350)return;ad
   else if(state==='over'&&t-overT>60)start()
   else if(state==='win'){if(credT>0){if(t-credT>150)toMenu()}else if(t-overT>60&&t-overT<420)overT=t-420;else if(t-overT>=540)credT=t}}
 cv.addEventListener('dblclick',toggleFS);
-cv.addEventListener('pointerdown',e=>{if(state==='title'){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;for(let i=0;i<4;i++)if(Math.abs(y-(142+i*28))<14)menu=i}if(state==='shrine'){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(y>=336){shSel=x<W/3?0:x<2*W/3?1:2;shrineGo()}}});
+cv.addEventListener('pointerdown',e=>{if(state==='title'){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;for(let i=0;i<4;i++)if(Math.abs(y-(126+i*25))<12.5)menu=i}if(state==='shrine'){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(y>=336){shSel=x<W/3?0:x<2*W/3?1:2;shrineGo()}}});
 document.addEventListener('pointerdown',()=>{if(paused){paused=false;return}tryStart()});
 window.focus();
 
